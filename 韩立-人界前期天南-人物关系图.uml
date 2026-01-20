@@ -1,0 +1,178 @@
+@startuml
+!define RECTANGLE class
+skinparam classFontSize 13
+skinparam classAttributeIconSize 0
+
+RECTANGLE "韩立" as HL #lightgreen
+HL : 主人公
+HL : 黄枫谷弟子/落云宗长老
+
+package "黄枫谷师门" {
+  RECTANGLE "令狐老祖" as LHYZ #lightblue
+  RECTANGLE "李化元" as LHY #lightblue
+  RECTANGLE "雷万鹤" as LWZ #lightblue
+  RECTANGLE "陈巧倩" as CQQ #lightblue
+  RECTANGLE "吴师叔" as WSS #lightblue
+  RECTANGLE "王师叔" as WSS2 #lightblue
+  RECTANGLE "宋蒙" as SM #lightblue
+  RECTANGLE "钟卫娘" as ZWL #lightblue
+  RECTANGLE "刘靖" as LJ #lightblue
+  RECTANGLE "马师兄" as MSX #lightblue
+  RECTANGLE "红拂" as HF #lightblue
+  RECTANGLE "董萱儿" as DXE #lightblue
+  LHYZ : 黄枫谷元婴老祖
+  LHY : 师父(记名)
+  LWZ : 师兄/管事
+  CQQ : 同门师姐
+  WSS : 百机堂执事
+  WSS2 : 筑基修士/陆师兄师父
+  SM : 黄枫谷师兄
+  ZWL : 黄枫谷师姐
+  LJ : 刘师兄/钟卫娘道侣
+  MSX : 百药园管事
+  HF : 黄枫谷长老
+  DXE : 同门/红拂弟子
+}
+
+package "落云宗/掩月宗" {
+  RECTANGLE "南宫婉" as NGW #pink
+  RECTANGLE "霓裳仙子" as NSXZ #pink
+  NGW : 道侣/掩月宗长老
+  NSXZ : 南宫婉师姐
+}
+
+package "七玄门/墨家相关" {
+  RECTANGLE "墨居仁" as MJR #orange
+  RECTANGLE "余子童" as YZT #orange
+  RECTANGLE "墨彩环" as MCH #lightgray
+  RECTANGLE "曲魂" as QH #lightgray
+  RECTANGLE "张铁" as ZT #lightgray
+  RECTANGLE "厉飞雨" as LFY #lightgray
+  MJR : 初始师父(夺舍之敌)
+  YZT : 元神/共谋者
+  MCH : 墨居仁女儿
+  QH : 炼尸/护卫
+  ZT : 七玄门同门
+  LFY : 七玄门好友
+}
+
+package "京城散修" {
+  RECTANGLE "萧翠儿" as XCE #lightgray
+  RECTANGLE "萧振" as XZ #lightgray
+  RECTANGLE "蒙山五友" as MSWY #lightgray
+  XCE : 京城散修
+  XZ : 萧翠儿爷爷
+  MSWY : 京城散修组织
+}
+
+package "其他盟友/同伴" {
+  RECTANGLE "齐云霄" as QYX #lightgray
+  RECTANGLE "辛如音" as XRY #lightgray
+  RECTANGLE "秦宅众人" as QZZR #lightgray
+  QYX : 炼器师
+  XRY : 阵法师
+  QZZR : 秦家后人
+}
+
+package "敌对势力" {
+  RECTANGLE "王婵" as WC #orange
+  RECTANGLE "陆师兄" as LSX #orange
+  RECTANGLE "封岳" as FY #orange
+  RECTANGLE "黑煞教" as HSJ #orange
+  RECTANGLE "鬼灵门" as GLM #orange
+  RECTANGLE "云露老祖" as YL #orange
+  WC : 鬼灵门少主
+  LSX : 陈巧倩事件仇敌
+  FY : 血色试炼仇敌
+  HSJ : 越国邪教
+  GLM : 魔道宗门
+  YL : 合欢宗元婴修士
+}
+
+package "其他重要人物" {
+  RECTANGLE "向之礼" as XZL #violet
+  RECTANGLE "燕家堡" as YJB #violet
+  XZL : 化神期修士
+  YJB : 燕家势力
+}
+
+' 韩立核心关系
+HL --> LHY : 师徒
+HL --> NGW : 道侣
+HL --> QH : 掌控
+HL --> MJR : 夺舍反杀
+HL --> LFY : 好友/赠药
+
+' 黄枫谷师门关系
+LHYZ ..> LHY : 门派老祖
+LHY --> LWZ : 师徒
+LHY --> CQQ : 师徒
+LHY --> HL : 收为记名弟子
+LHY --> SM : 师徒
+LHY --> ZWL : 师徒
+LHY --> LJ : 师徒
+HL --> WSS : 得到帮助
+WSS2 --> LSX : 师徒
+WSS2 --> HL : 强夺筑基丹
+CQQ --> LSX : 仇怨(被杀)
+HL --> SM : 同门交好
+HL --> ZWL : 同门师姐
+HL --> LJ : 同门师兄
+LJ --> ZWL : 道侣
+HL --> MSX : 接替百药园
+HF --> DXE : 师徒
+DXE --> HL : 单恋/同门
+HL --> HF : 师伯
+
+' 墨家关系
+MJR --> MCH : 父女
+HL --> MCH : 旧识/照顾
+MCH --> HL : 暗生情愫
+MJR --> YZT : 合作夺舍
+HL --> MJR : 夺舍反杀
+HL --> ZT : 七玄门同门
+ZT --> QH : 肉身来源
+QH --> HL : 护卫
+
+' 情感线
+NGW --> NSXZ : 同门师姐
+HL ..> CQQ : 救命/暧昧
+
+' 董萱儿身世关系
+DXE --> YL : 生父
+HF --> YL : 旧情/恩怨
+YL --> GLM : 魔道同盟
+
+' 京城散修关系
+XCE --> XZ : 爷孙
+XZ --> HL : 感恩/求援
+HL --> MSWY : 合作对抗黑煞教
+MSWY --> XZ : 朋友/同伴
+MSWY --> XCE : 朋友/同伴
+HL --> XCE : 拯救/指点
+HL --> XZ : 救助
+
+' 其他盟友关系
+HL --> QYX : 合作炼器
+QYX --> XRY : 情侣/阵法
+HL --> XRY : 受托破阵
+
+' 敌对关系
+WC --> GLM : 少主
+GLM --> YJB : 勾结
+HL --> WC : 多次交手
+HL --> HSJ : 剿灭
+FY --> HL : 劫杀反杀
+HL --> LSX : 为陈巧倩报仇
+HL --> WSS2 : 被夺筑基丹
+YL --> HF : 纠缠/威胁
+YL --> DXE : 试图控制
+
+' 其他重要关联
+XZL --> HL : 暗中观察
+HL --> YJB : 燕家堡事件
+
+' 隐藏关系(补充)
+HL --> XZL : 疑似察觉
+
+@enduml
